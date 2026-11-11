@@ -38,9 +38,13 @@ a 1/4 de resolucion. `gen_j2k_variants.py` crea variantes (compresion, gris, RPC
 RLCP, bloques 32, imagen grande). `test_j2k.c` compara la luminancia con OpenJPEG:
 
     python3 gen_j2k_ref.py && python3 gen_j2k_variants.py
-    gcc -O1 -I../dnie_reader test_j2k.c ../dnie_reader/dnie_j2k.c ../dnie_reader/dnie_dg2.c -lm -o test_j2k
+    gcc -O1 -I../dnie_reader test_j2k.c ../dnie_reader/dnie_j2k.c ../dnie_reader/dnie_dg2.c \
+        ../dnie_reader/dnie_photo_str.c -lm -o test_j2k
     ./test_j2k                                   # foto tipo DNIe
     ./test_j2k var_comp_baja.jp2 var_comp_baja.gray   # etc.
+
+Los textos de resultado viven fuera de los plugins: `test_jpeg.c` tambien necesita
+`dnie_photo_str.c`, y `test_csca.c` y `test_csca_world.c` necesitan `dnie_auth_str.c`.
 
 ## Autenticidad (SOD y DG14)
 
