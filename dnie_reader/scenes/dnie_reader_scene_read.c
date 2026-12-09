@@ -194,6 +194,13 @@ static NfcCommand dnie_scene_read_poller_callback(NfcGenericEvent event, void* c
 
         // Paso D: autenticidad (SOD con los hashes firmados + DG14)
         dnie_scene_read_progress(DNIE_PACE_STEPS + 2, app);
+        // With the curve plugin still loaded the SOD may not fit. The plugin is only needed for
+        // the Chip Authentication from here on, so the SOD wins: unload it and let the Chip
+        // Authentication report that there was no memory for it.
+        if(ecc && !dnie_auth_sod_fits()) {
+            dnie_plugin_close(&app->ecc);
+            ecc = NULL;
+        }
         dnie_auth_read(tr, &sm, app->dg1, app->dg1_len, &app->auth);
 
         // Paso E: foto (DG2) volcada a la SD, hasheandola por el camino
