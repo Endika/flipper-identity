@@ -112,7 +112,7 @@ static int dnie_ecc_run(DnieEccCtx* c, DnieEccOp op, uint32_t* elapsed_ms) {
     c->ret = -1;
     // Sin un hueco para la pila del hilo (+ margen para mbedtls) el malloc colgaria el Flipper
     if(memmgr_heap_get_max_free_block() < DNIE_ECC_STACK_SIZE + 256 ||
-       memmgr_get_free_heap() < DNIE_ECC_STACK_SIZE + 8192) {
+       memmgr_get_free_heap() < DNIE_ECC_STACK_SIZE + 6144) {
         FURI_LOG_E(
             TAG,
             "Sin memoria para ECC (libre %u, bloque %u)",
